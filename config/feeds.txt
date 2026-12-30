@@ -1,0 +1,4 @@
+# 형식: 카테고리|피드명|RSS_URL
+lifestyle|GoogleNews_생활정보|https://news.google.com/rss/search?q=%EC%83%9D%ED%99%9C%EC%A0%95%EB%B3%B4+OR+%EA%B6%B4%EB%8B%B9%EC%A0%95%EB%B3%B4+OR+%ED%96%A0%ED%83%9D&hl=ko&gl=KR&ceid=KR:ko
+lifestyle|정책브리핑_생활|https://www.korea.kr/rss/policy.xml
+lifestyle|식약처_보도자료|https://www.mfds.go.kr/brd/m_99/rss.do
