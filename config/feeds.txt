@@ -1,4 +1,4 @@
-# 생활·정책·세금·재테크 중심 Google News RSS
+# 생활·정책·세금·재테크·제휴 중심 Google News RSS
 lifestyle|https://news.google.com/rss/search?q=2027%EB%85%84+%EB%8B%AC%EB%9D%BC%EC%A7%80%EB%8A%94+%EC%A0%9C%EB%8F%84+OR+%EC%B5%9C%EC%A0%80%EC%8B%9C%EA%B8%89+OR+%EC%A3%BC%ED%9C%B4%EC%88%98%EB%8B%B9&hl=ko&gl=KR&ceid=KR:ko
 tax|https://news.google.com/rss/search?q=%EC%97%B0%EB%A7%90%EC%A0%95%EC%82%B0+%EA%B0%84%EC%86%8C%ED%99%94+OR+%EC%83%9D%EC%82%B0%EC%A0%81%EA%B8%88%EC%9C%B5+ISA+OR+%EC%9B%94%EC%84%B8+%EC%84%B8%EC%95%A1%EA%B3%B5%EC%A0%95&hl=ko&gl=KR&ceid=KR:ko
 economy|https://news.google.com/rss/search?q=%EA%B5%AD%EB%AF%BC%EC%97%B0%EA%B8%88+OR+%EA%B8%B0%EC%A4%80%EC%A4%91%EC%9C%84%EC%86%8C%EB%93%9D+OR+%EA%B3%B5%EC%A0%95%EC%9C%84&hl=ko&gl=KR&ceid=KR:ko
