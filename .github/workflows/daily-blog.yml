@@ -1,0 +1,68 @@
+name: Daily Blog Pipeline
+
+on:
+  schedule:
+    - cron: "0 0 * * *" # 09:00 KST
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "today | topic-today | economy | topic-tomorrow | weekly"
+        required: true
+        default: "today"
+      dedup_days:
+        description: "중복 판정 일수 (기본 7)"
+        required: false
+        default: "7"
+
+permissions:
+  contents: write
+
+jobs:
+  run-pipeline:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Resolve runtime env
+        id: env_vars
+        run: |
+          MODE="${{ github.event.inputs.mode || 'today' }}"
+          DEDUP_DAYS="${{ github.event.inputs.dedup_days || '7' }}"
+          if [ "$MODE" = "economy" ]; then
+            CATEGORIES="lifestyle,economy"
+          else
+            CATEGORIES="lifestyle"
+          fi
+          echo "MODE=$MODE" >> "$GITHUB_OUTPUT"
+          echo "DEDUP_DAYS=$DEDUP_DAYS" >> "$GITHUB_OUTPUT"
+          echo "CATEGORIES=$CATEGORIES" >> "$GITHUB_OUTPUT"
+
+      - name: Fetch feeds & filter duplicates
+        env:
+          FEED_CATEGORIES: ${{ steps.env_vars.outputs.CATEGORIES }}
+          DEDUP_DAYS: ${{ steps.env_vars.outputs.DEDUP_DAYS }}
+          SIMILARITY_THRESHOLD: "0.45"
+        run: python scripts/fetch_feeds.py
+
+      - name: Build markdown brief
+        env:
+          MODE: ${{ steps.env_vars.outputs.MODE }}
+        run: python scripts/build_prompt.py
+
+      - name: Commit generated brief
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add output/ state/
+          if git diff --staged --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "chore: generate blog brief (${{ steps.env_vars.outputs.MODE }})"
+            git push
+          fi
